@@ -1,0 +1,88 @@
+body{
+    background-color: rgb(196, 255, 196);
+}
+
+.header{
+    width: 100%;
+}
+
+.card-header h2{
+    height: 45px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.card-body img{
+    height: 100%;
+    width: 100%;  
+}
+
+.spinner{
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: rgba(255, 255, 255, .75);
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay{
+    height: 100vh;
+    width: 100%;
+    background-color: rgba(0, 0, 0, .75);
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: none;
+
+}
+
+.overlay.active{
+    display: block;
+    animation: slidIn .9s ease-in-out;
+}
+
+
+.productmodel{
+    width: 60%;
+    height: 80%;
+    position: fixed;
+    top: 10%;
+    left: 20%;
+    overflow-y: auto;
+    display: none;
+}
+
+
+.productmodel.active{
+    display: block;
+    animation: formslide .9s ease-out ;
+}
+
+@keyframes formslide {
+    from{
+        transform: translateY(-20%);
+    }
+    to{
+        transform: translateY(0);
+    }
+    
+}
+
+
+
+
+
+@keyframes slidIn {
+    from{
+        opacity: 0;
+    }
+    to{
+        opacity: 1;
+    }
+    
+}
