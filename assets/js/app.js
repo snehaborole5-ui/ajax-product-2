@@ -1,6 +1,6 @@
 const cl = console.log;
 
-// UI Elements
+
 const spinner = document.getElementById('spinner');
 const productContainer = document.getElementById('productContainer');
 const productForm = document.getElementById('productForm');
@@ -15,24 +15,24 @@ const addProductBtn = document.getElementById('addProductBtn');
 const updateProductBtn = document.getElementById('updateProductBtn');
 const openModalBtn = document.getElementById('openModalBtn');
 
-// API Settings
+
 const BASE_URL = `https://fakestoreapi.com`;
 const PRODUCT_URL = `${BASE_URL}/products`;
 
 let productsArr = [];
 let updateId = null;
 
-// Notification engine
+
 function snackbar(msg, icon) {
     Swal.fire({ title: msg, icon: icon, timer: 3000 });
 }
 
-// Tooltip activator
+
 function initTooltips() {
     $('[data-toggle="tooltip"]').tooltip({ boundary: 'window' });
 }
 
-// Reusable HTML Template matching your new layout
+
 function createProductCardHTML(prod) {
     return `
         <div class="card h-100 shadow-sm bg-white border-0">
@@ -55,7 +55,7 @@ function createProductCardHTML(prod) {
     `;
 }
 
-// Fetch Grid (GET)
+
 function fetchProducts() {
     spinner.style.display = 'flex';
     let xhr = new XMLHttpRequest();
@@ -115,7 +115,7 @@ function onProductSubmit(eve) {
                 image: res.image || PRODUCT_OBJ.image
             };
 
-            $('#productModal').modal('hide'); // Modal बंद करणे
+            $('#productModal').modal('hide'); 
             productForm.reset();
 
             let div = document.createElement('div');
@@ -130,7 +130,7 @@ function onProductSubmit(eve) {
     };
 }
 
-// Edit Mode Picker (GET Single)
+
 function onEdit(id) {
     updateId = id;
     let EDIT_URL = `${PRODUCT_URL}/${updateId}`;
@@ -164,7 +164,7 @@ function onEdit(id) {
         addProductBtn.classList.add('d-none');
         updateProductBtn.classList.remove('d-none');
         
-        // Modal ओपन करणे
+        
         $('#productModal').modal('show');
     };
 }
@@ -189,7 +189,7 @@ function onUpdateProduct() {
 
     xhr.onload = function () {
         spinner.style.display = 'none';
-        $('#productModal').modal('hide'); // Modal बंद करणे
+        $('#productModal').modal('hide'); 
         
         let cardElement = document.getElementById(`product-${updateId}`);
         if(cardElement) {
@@ -239,7 +239,7 @@ function onRemove(id) {
     });
 }
 
-// Reset Form fields when Modal is closed completely
+
 $('#productModal').on('hidden.bs.modal', function () {
     productForm.reset();
     updateId = null;
@@ -247,7 +247,8 @@ $('#productModal').on('hidden.bs.modal', function () {
     updateProductBtn.classList.add('d-none');
 });
 
-// App Inits
+
 fetchProducts();
+
 productForm.addEventListener('submit', onProductSubmit);
 updateProductBtn.addEventListener('click', onUpdateProduct);
